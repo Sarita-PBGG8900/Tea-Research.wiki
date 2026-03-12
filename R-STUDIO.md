@@ -57,7 +57,7 @@ summary(aov_rr1)
 
 
 ```
-aov_lr <- aov(leaf_rate ~ treatment+ plant_material+ replication, data = sydney)
+aov_lr <- aov(leaf_rate ~ treatment * plant_material+ replication, data = sydney)
 summary(aov_lr)
 
 aov_lr1 <- aov(leaf_rate ~ treatment+ plant_material+ replication, data = sydney)
