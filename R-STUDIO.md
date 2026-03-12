@@ -8,14 +8,43 @@ rooting_rate = c(21,20)
 leaf_rate = c(1,2,1)
 ```
 ```
-root$treatment <- as.factor(root$treatment)
+library(agricolae)
+library(tidyr)
+library(knitr)
+library(kableExtra, warn.conflicts = F, quietly = T)
+library(dplyr, warn.conflicts = F, quietly = T)
+library(ggplot2)
 ```
+
+```
+options(contrasts=c("contr.sum", "contr.poly")) # zero-sum constraint
+```
+```
+setwd("/Users/ugawoody/Desktop")
+getwd()
+sydney1<-read.csv("sydney.csv")
+data("sydney1")
+head(sydney1,16)
+```
+
+```
+sydney1$replication <- as.factor(sydney1$replication)
+sydney1$plant_material <- as.factor(sydney1$plant_material)
+```
+
+```
+str(sydney1)
+```
+
 ```
 library(Rmisc)
 ```
+
 ```
-(se1 <- summarySE(root, measurevar="Rooting_Quality", groupvars=c("treatment")))
+se1 <- summarySE(sydney1, measurevar="Rooting_rate", groupvars=c("treatment"))
+se2 <- summarySE(sydney1, measurevar="Leaf_rate", groupvars=c("treatment"))
 ```
+
 ```
 aov_rr <- aov(rooting_rate ~ treatment, data = root)
 summary(aov_rr)
