@@ -2,11 +2,23 @@
 
 
 ```
-root <- data.frame(
-  treatment = c("1", "2", "3", "4","5"),
-rooting_rate = c(21,20)
-leaf_rate = c(1,2,1)
+root_p <- data.frame(
+  treatment = c("light", "light", "light", "light", "light", "light", "light", "light", "light", "control", "control", "control", "control", "control", "control", "control", "control", "control"),
+rooting_percentage = c(83.33,100,8.33,100,91.67,0,100,8.33,91.67,83.33,50,0,41.67,0,100,100,0,83.33),
+replication =c(1,2,3,4,5,6,7,8,9,1,2,3,4,5,6,7,8,9))
 ```
+```
+root_p $treatment <- as.factor(root_p treatment)
+```
+
+```
+aov_rp <- aov(root_p ~ treatment+replication, data = root_p)
+summary(aov_rp)
+```
+```
+rooting_p_lsd=LSD.test(aov_rp, "treatment",p.adj = "none")
+```
+
 ```
 library(agricolae)
 library(tidyr)
@@ -59,7 +71,8 @@ summary(aov_rr1)
 ```
 aov_lr <- aov(leaf_rate ~ treatment * plant_material+ replication, data = sydney)
 summary(aov_lr)
-
+```
+```
 aov_lr1 <- aov(leaf_rate ~ treatment+ plant_material+ replication, data = sydney)
 summary(aov_lr1)
 ```
@@ -67,8 +80,8 @@ summary(aov_lr1)
 library(agricolae)
 ```
 ```
-rooting_r_lsd=LSD.test(aov_rr, "treatment",p.adj = "none"
+rooting_r_lsd=LSD.test(aov_rr, "treatment",p.adj = "none")
 ```
 ```
-leaf_r_lsd=LSD.test(aov_lr, "treatment",p.adj = "none"
+leaf_r_lsd=LSD.test(aov_lr, "treatment",p.adj = "none")
 ```
