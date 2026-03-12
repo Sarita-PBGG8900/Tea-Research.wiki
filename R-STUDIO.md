@@ -47,18 +47,21 @@ se2 <- summarySE(sydney1, measurevar="Leaf_rate", groupvars=c("treatment"))
 ```
 
 ```
-aov_rr <- aov(rooting_rate ~ treatment*plant_material+ replication, data = sydney)
+aov_rr <- aov(root_rate ~ treatment*plant_material+ replication, data = sydney)
 summary(aov_rr)
 ```
 ```
-aov_rr1 <- aov(rooting_rate ~ treatment+ plant_material+ replication, data = sydney)
+aov_rr1 <- aov(root_rate ~ treatment+ plant_material+ replication, data = sydney)
 summary(aov_rr1)
 ```
 
 
 ```
-aov_lr <- aov(leaf_rate ~ treatment, data = root)
+aov_lr <- aov(leaf_rate ~ treatment+ plant_material+ replication, data = sydney)
 summary(aov_lr)
+
+aov_lr1 <- aov(leaf_rate ~ treatment+ plant_material+ replication, data = sydney)
+summary(aov_lr1)
 ```
 ```
 library(agricolae)
