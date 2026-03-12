@@ -24,16 +24,17 @@ setwd("/Users/ugawoody/Desktop")
 getwd()
 sydney1<-read.csv("sydney.csv")
 data("sydney1")
-head(sydney1,16)
+head(sydney,16)
 ```
 
 ```
-sydney1$replication <- as.factor(sydney1$replication)
-sydney1$plant_material <- as.factor(sydney1$plant_material)
+sydney$treatment <- as.factor(sydney$treatment)
+sydney$replication <- as.factor(sydney$replication)
+sydney$plant_material <- as.factor(sydney$plant_material)
 ```
 
 ```
-str(sydney1)
+str(sydney)
 ```
 
 ```
@@ -46,9 +47,15 @@ se2 <- summarySE(sydney1, measurevar="Leaf_rate", groupvars=c("treatment"))
 ```
 
 ```
-aov_rr <- aov(rooting_rate ~ treatment, data = root)
+aov_rr <- aov(rooting_rate ~ treatment*plant_material+ replication, data = sydney)
 summary(aov_rr)
 ```
+```
+aov_rr1 <- aov(rooting_rate ~ treatment+ plant_material+ replication, data = sydney)
+summary(aov_rr1)
+```
+
+
 ```
 aov_lr <- aov(leaf_rate ~ treatment, data = root)
 summary(aov_lr)
