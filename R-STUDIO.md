@@ -12,7 +12,7 @@ root_p $treatment <- as.factor(root_p treatment)
 ```
 
 ```
-aov_rp <- aov(root_p ~ treatment+replication, data = root_p)
+aov_rp <- aov(rooting_percentage ~ treatment+replication, data = root_p)
 summary(aov_rp)
 ```
 ```
