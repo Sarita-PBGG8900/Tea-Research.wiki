@@ -177,3 +177,22 @@ p1  3.069444      b
 p3  1.055556      c
 
 ```
+# Molly Rooting P and survival P
+```
+molly$replication <- as.factor(molly$replication)
+library(agricolae)
+```
+
+
+```
+ aov_rp1 <- aov(rooting_percentage ~ treatment, data = molly)
+summary(aov_rp1)
+(rooting_p_lsd1=LSD.test(aov_rp1, "treatment",p.adj = "none"))
+```
+
+```
+aov_sp <- aov(survival_percentage ~ treatment, data = molly)
+summary(aov_sp)
+
+(survival_p_lsd1=LSD.test(aov_sp, "treatment",p.adj = "none"))
+```
