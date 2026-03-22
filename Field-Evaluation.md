@@ -187,23 +187,22 @@ Rosea                2999.503      d
 set3 <- subset(west_tea_growth_0320026, year == "March_2026")
 ```
 ```
-model1_3_pgi <- aov(pgi_total ~ clone , data = set2)
+model1_3_pgi <- aov(pgi_total ~ clone , data = set3)
 summary(model1_3_pgi)
 ```
 ```
-model1_3_ht <- aov(ht_cm ~ clone , data = set2)
+model1_3_ht <- aov(ht_cm ~ clone , data = set3)
 summary(model1_3_ht) 
 ```
 ```
-model1_3_ca <- aov(canopy_area_cm_sq. ~ clone , data = set2)
+model1_3_ca <- aov(canopy_area_cm_sq. ~ clone , data = set3)
 summary(model1_3_ca)
 ```
 ### Anova of Year 2026
-
 ```
-Df Sum Sq Mean Sq F value   Pr(>F)    
-clone        9  84984    9443   4.412 0.000122 ***
-Residuals   74 158387    2140  
+  Df Sum Sq Mean Sq F value   Pr(>F)    
+clone        9 139553   15506   10.42 4.46e-10 ***
+Residuals   71 105672    1488        
 ```
 ### Mean comparisons Year 2026
 ```
@@ -213,24 +212,68 @@ Residuals   74 158387    2140
 ```
 $groups
            pgi_total groups
-MSClone     310.7000      a
-UGA19       285.2750     ab
-UGA90       274.6500    abc
-UGA47       268.6167   abcd
-Yunnan      250.8293    bcd
-Tetraclone  228.2900    cde
-UGA52       224.5667     de
-Assamica    223.5200     de
-UGA68       197.8000      e
-Rosea       187.7100      e
+MSClone     434.3400      a
+UGA19       365.1250      b
+UGA90       348.2975      b
+UGA47       339.0900     bc
+Tetraclone  330.6233    bcd
+Yunnan      310.4824     cd
+UGA52       289.1367     de
+Assamica    288.5440     de
+UGA68       254.3175      e
+Rosea       251.6280      e
 ```
 
+## Height 2026
+```
+ Df Sum Sq Mean Sq F value   Pr(>F)    
+clone        9  36192    4021   18.43 2.26e-15 ***
+Residuals   71  15492     218    
+```
 
+```
+(ht_2026=LSD.test(model1_3_ht, "clone", p.adj = "none"))
+```
 
+```
+$groups
+              ht_cm groups
+MSClone    161.7133      a
+UGA47      155.3633      a
+UGA90      151.4475     ab
+UGA19      136.8425     bc
+Tetraclone 135.8900    bcd
+Yunnan     124.9064     cd
+UGA52      119.8033      d
+Assamica   100.5840      e
+UGA68       93.6625      e
+Rosea       90.1700      e
+```
+## Canopy area 2026
+```
+ Df    Sum Sq  Mean Sq F value   Pr(>F)    
+clone        9 297726958 33080773   5.772 5.45e-06 ***
+Residuals   71 406911046  5731141     
+```
 
+```
+(ht_2026=LSD.test(model1_3_ca, "clone", p.adj = "none"))
+```
 
-
-
+```
+$groups
+           canopy_area_cm_sq. groups
+MSClone             14590.422      a
+UGA19                9814.339      b
+UGA90                7609.311     bc
+Tetraclone           7396.534    bcd
+Yunnan               6981.411     cd
+Assamica             6790.626     cd
+UGA47                6650.125     cd
+UGA52                5663.921     cd
+UGA68                5210.503     cd
+Rosea                5106.943      d
+```
 
 
 
