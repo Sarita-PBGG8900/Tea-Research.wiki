@@ -25,6 +25,7 @@ summary(leaf_quality_w)
 ```
 leaf_quality_ten <- read_excel("Desktop/leaf_quality_ten.xlsx",   sheet = "bud_l")
 ```
+```
 leaf_quality_bud_l<- aov(bud_l_cm ~ clone , data = leaf_quality_ten)
 summary(leaf_quality_bud_l)
 ```
