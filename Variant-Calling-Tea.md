@@ -1,4 +1,12 @@
-# Commands (in teaching cluster)
+# Commands
+
+
+
+
+
+
+
+
 
 ```
 /scratch/sp66927/tea
