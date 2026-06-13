@@ -73,7 +73,114 @@ summary(chlorophyll)
 (leaf_chlorophyll=LSD.test(chlorophyll, "clone", p.adj = "none"))
 ```
 
+```
+library(ggplot2)
+library(emmeans)
+library(multcomp)
+library(dplyr)
 
+# ── 1. Convert to factor ──────────────────────────────────────────────────────
+tea_leaf_analysis$collection_from <- as.factor(tea_leaf_analysis$collection_from)
+tea_leaf_analysis$clone_field     <- as.factor(tea_leaf_analysis$clone_field)
+
+# ── Check levels — copy exact names shown here ────────────────────────────────
+print(levels(tea_leaf_analysis$collection_from))   # <-- share this output with me
+
+# ── 2. Fit model ──────────────────────────────────────────────────────────────
+model <- aov(bud_l_cm ~ clone_field * collection_from, data = tea_leaf_analysis)
+
+# ── 3. Get LSD letters ────────────────────────────────────────────────────────
+emm <- emmeans(model, ~ collection_from | clone_field)
+
+cld_result <- multcomp::cld(emm,
+                             adjust  = "none",
+                             Letters = letters,
+                             alpha   = 0.05)
+
+cld_df <- as.data.frame(cld_result)
+cld_df$.group <- trimws(cld_df$.group)
+
+# ── 4. Label positions ────────────────────────────────────────────────────────
+label_pos <- tea_leaf_analysis %>%
+  group_by(clone_field, collection_from) %>%
+  summarise(label_y = max(bud_l_cm, na.rm = TRUE) + 0.4,
+            .groups = "drop")
+
+cld_df <- cld_df %>%
+  left_join(label_pos, by = c("clone_field", "collection_from"))
+
+# ── 5. Get exact level names for color mapping ────────────────────────────────
+env_levels <- levels(tea_leaf_analysis$collection_from)
+print(env_levels)   # e.g. "field" "greenhouse" OR "Field" "Greenhouse"
+
+# ── 6. Assign colors using exact level names ──────────────────────────────────
+my_fill_colors  <- setNames(c("#D32F2F", "#00796B"), env_levels)
+my_point_colors <- setNames(c("#B71C1C", "#004D40"), env_levels)
+
+print(my_fill_colors)   # verify colors are mapped correctly
+
+# ── 7. Boxplot ────────────────────────────────────────────────────────────────
+ggplot(tea_leaf_analysis, 
+       aes(x    = clone_field, 
+           y    = bud_l_cm, 
+           fill = collection_from)) +         # fill MUST be inside aes()
+
+  geom_boxplot(position     = position_dodge(width = 0.8),
+               width         = 0.6,
+               outlier.shape = 21,
+               outlier.size  = 2,
+               alpha         = 0.85) +
+
+  geom_jitter(aes(color = collection_from),   # color MUST be inside aes()
+              position = position_jitterdodge(jitter.width = 0.15,
+                                              dodge.width  = 0.8),
+              size  = 1.8,
+              alpha = 0.5) +
+
+  geom_text(data = cld_df,
+            aes(x     = clone_field,
+                y     = label_y,
+                label = .group,
+                group = collection_from),
+            position    = position_dodge(0.8),
+            size        = 4.5,
+            fontface    = "bold",
+            inherit.aes = FALSE) +
+
+  # Colors auto-matched to your exact level names
+  scale_fill_manual(values = my_fill_colors,
+                    name   = "Environment") +  # legend title
+  scale_color_manual(values = my_point_colors,
+                     name   = "Environment") + # legend title
+
+  labs(
+    title    = "Bud Length Comparison Across Tea Genotypes",
+    subtitle = "Field vs Greenhouse | Letters indicate LSD significance (p < 0.05)",
+    x        = "Genotype",
+    y        = "Bud Length (cm)"
+  ) +
+
+  theme_bw() +
+  theme(
+    plot.title         = element_text(hjust = 0.5, face = "bold", size = 14),
+    plot.subtitle      = element_text(hjust = 0.5, size = 10, color = "gray40"),
+    axis.text.x        = element_text(angle = 45, hjust = 1, size = 11, face = "bold"),
+    axis.text.y        = element_text(size = 10),
+    axis.title         = element_text(size = 12, face = "bold"),
+    legend.position    = "top",              # legend at top
+    legend.title       = element_text(face = "bold", size = 11),
+    legend.text        = element_text(size = 10),
+    legend.key.size    = unit(1, "cm"),      # bigger legend keys
+    panel.grid.minor   = element_blank(),
+    panel.grid.major.x = element_blank()
+  )
+
+# ── 8. Save ───────────────────────────────────────────────────────────────────
+ggsave("tea_bud_length_boxplot.png",
+       width  = 14,
+       height = 7,
+       dpi    = 300)
+```
 
 
 
