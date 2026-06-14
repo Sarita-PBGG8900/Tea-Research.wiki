@@ -261,3 +261,53 @@ MSClone      0.09994444     bc
 rosea        0.09966667     bc
 uga68        0.09672727      c
 ```
+```
+leaf_l_aov<-aov(leaf_l_cm ~ clone*leaf_stage, data=tea_leaf_analysis) 
+summary(leaf_l_aov)
+```
+```
+                  Df Sum Sq Mean Sq F value   Pr(>F)    
+clone              9  151.8   16.87   2.159 0.026850 *  
+leaf_stage         1  244.6  244.63  31.308 8.03e-08 ***
+clone:leaf_stage   9  242.3   26.92   3.446 0.000607 ***
+Residuals        181 1414.3    7.81 
+```
+```
+leaf_w_aov<-aov(leaf_w_cm ~ clone*leaf_stage, data=tea_leaf_analysis) 
+summary(leaf_w_aov)
+```
+```
+                  Df Sum Sq Mean Sq F value   Pr(>F)    
+clone              9  16.12    1.79  18.744  < 2e-16 ***
+leaf_stage         1  77.96   77.96 815.861  < 2e-16 ***
+clone:leaf_stage   9   8.53    0.95   9.913 2.63e-12 ***
+Residuals        181  17.30    0.10                     
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+```
+```
+fresh_wt_g_aov<-aov(fresh_wt_g ~ clone*leaf_stage, data=tea_leaf_analysis) 
+summary(fresh_wt_g_aov)
+```   
+```   
+            Df Sum Sq Mean Sq F value  Pr(>F)    
+clone              9 1.7663  0.1963  33.046 < 2e-16 ***
+leaf_stage         1 0.8978  0.8978 151.172 < 2e-16 ***
+clone:leaf_stage   9 0.5057  0.0562   9.462 9.3e-12 ***
+Residuals        181 1.0749  0.0059                    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+```
+```
+dry_wt_g_aov<-aov(dry_wt_g ~ clone*leaf_stage, data=tea_leaf_analysis) 
+summary(dry_wt_g_aov)
+```
+``` 
+                 Df  Sum Sq Mean Sq F value   Pr(>F)    
+clone              9 0.10048 0.01116   9.703 4.73e-12 ***
+leaf_stage         1 0.09977 0.09977  86.704  < 2e-16 ***
+clone:leaf_stage   9 0.07164 0.00796   6.918 1.51e-08 ***
+Residuals        181 0.20827 0.00115                     
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+```
