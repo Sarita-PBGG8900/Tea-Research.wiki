@@ -182,9 +182,82 @@ ggsave("tea_bud_length_boxplot.png",
        dpi    = 300)
 ```
 
+##Anova (fifth matured leaf) relative chl content
+
+```
+tea_leaf_analysis$clone=as.factor(tea_leaf_analysis$clone) 
+tea_leaf_analysis$leaf_stage=as.factor(tea_leaf_analysis$leaf_stage)
+```
+
+```
+rc_aov<-aov(relative_chl_content ~ clone, data=tea_leaf_analysis)
+summary(rc_aov)
+```
+```
+            Df Sum Sq Mean Sq F value Pr(>F)    
+clone         9   3095   343.9   21.37 <2e-16 ***
+Residuals   102   1642    16.1       
+```
+
+## thickness_cm ~ clone
+
+```
+     Df  Sum Sq   Mean Sq F value   Pr(>F)    
+clone         9 0.01893 0.0021034   7.741 1.31e-08 ***
+Residuals   102 0.02772 0.0002717         
+```
+## thickness_mm ~ clone
+```
+  Df Sum Sq Mean Sq F value   Pr(>F)    
+clone         9  1.893 0.21034   7.741 1.31e-08 ***
+Residuals   102  2.772 0.02717  
+```
+## Mean comparison (relative chl content)
+```
+(mm_leaf_thick=LSD.test(rc_aov_mm, "clone", p.adj = "none"))
+```
+
+```
+$groups
+           relative_chl_content groups
+tetraclone             79.42727      a
+assamica               76.05000     ab
+yunnan                 74.55000     bc
+uga46                  72.39000    bcd
+uga19                  71.89000     cd
+rosea                  70.99167     de
+uga90                  68.13700      e
+uga68                  64.60364      f
+MSClone                63.88889      f
+uga52                  63.33000      f
+```
 
 
-
-
-
-
+```
+$groups
+           thickness_mm groups
+tetraclone    1.3736364      a
+assamica      1.3137500      a
+uga46         1.1140000      b
+yunnan        1.1075000      b
+uga90         1.0330000     bc
+uga52         1.0020000     bc
+uga19         1.0000000     bc
+MSClone       0.9994444     bc
+rosea         0.9966667     bc
+uga68         0.9672727      c
+```
+```
+$groups
+           thickness_cm groups
+tetraclone   0.13736364      a
+assamica     0.13137500      a
+uga46        0.11140000      b
+yunnan       0.11075000      b
+uga90        0.10330000     bc
+uga52        0.10020000     bc
+uga19        0.10000000     bc
+MSClone      0.09994444     bc
+rosea        0.09966667     bc
+uga68        0.09672727      c
+```
