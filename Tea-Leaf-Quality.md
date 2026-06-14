@@ -267,10 +267,10 @@ summary(leaf_l_aov)
 ```
 ```
                   Df Sum Sq Mean Sq F value   Pr(>F)    
-clone              9  151.8   16.87   2.159 0.026850 *  
-leaf_stage         1  244.6  244.63  31.308 8.03e-08 ***
-clone:leaf_stage   9  242.3   26.92   3.446 0.000607 ***
-Residuals        181 1414.3    7.81 
+clone              9   83.6     9.3   12.56 2.13e-15 ***
+leaf_stage         1  369.1   369.1  498.67  < 2e-16 ***
+clone:leaf_stage   9   58.7     6.5    8.81 5.92e-11 ***
+Residuals        181  134.0     0.7 
 ```
 ```
 leaf_w_aov<-aov(leaf_w_cm ~ clone*leaf_stage, data=tea_leaf_analysis) 
@@ -311,3 +311,323 @@ Residuals        181 0.20827 0.00115
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 ```
+```
+summary(aov(leaf_l_cm~ leaf_stage, data= tea_leaf_analysis,subset = clone == 'uga68'))
+summary(aov(leaf_l_cm~ leaf_stage, data= tea_leaf_analysis,subset = clone == 'yunnan'))
+summary(aov(leaf_l_cm~ leaf_stage, data= tea_leaf_analysis,subset = clone == 'uga90'))
+summary(aov(leaf_l_cm~ leaf_stage, data= tea_leaf_analysis,subset = clone == 'uga19'))
+summary(aov(leaf_l_cm~ leaf_stage, data= tea_leaf_analysis,subset = clone == 'MSClone'))
+summary(aov(leaf_l_cm~ leaf_stage, data= tea_leaf_analysis,subset = clone == 'uga46'))
+summary(aov(leaf_l_cm~ leaf_stage, data= tea_leaf_analysis,subset = clone == 'rosea'))
+summary(aov(leaf_l_cm~ leaf_stage, data= tea_leaf_analysis,subset = clone == 'uga52'))
+summary(aov(leaf_l_cm~ leaf_stage, data= tea_leaf_analysis,subset = clone == 'tetraclone'))
+summary(aov(leaf_l_cm~ leaf_stage, data= tea_leaf_analysis,subset = clone == 'assamica'))
+```
+```
+> summary(aov(leaf_l_cm~ leaf_stage, data= tea_leaf_analysis,subset = clone == 'yunnan'))
+            Df Sum Sq Mean Sq F value Pr(>F)
+leaf_stage   1  3.112   3.112    2.14  0.159
+Residuals   20 29.081   1.454               
+> summary(aov(leaf_l_cm~ leaf_stage, data= tea_leaf_analysis,subset = clone == 'uga90'))
+            Df Sum Sq Mean Sq F value   Pr(>F)    
+leaf_stage   1 30.859  30.859   111.6 1.27e-08 ***
+Residuals   16  4.424   0.276                     
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+> summary(aov(leaf_l_cm~ leaf_stage, data= tea_leaf_analysis,subset = clone == 'uga19'))
+            Df Sum Sq Mean Sq F value   Pr(>F)    
+leaf_stage   1  36.82   36.82   61.56 1.72e-06 ***
+Residuals   14   8.37    0.60                     
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+> summary(aov(leaf_l_cm~ leaf_stage, data= tea_leaf_analysis,subset = clone == 'MSClone'))
+            Df Sum Sq Mean Sq F value   Pr(>F)    
+leaf_stage   1  77.65   77.65   157.6 6.64e-14 ***
+Residuals   32  15.77    0.49                     
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+> summary(aov(leaf_l_cm~ leaf_stage, data= tea_leaf_analysis,subset = clone == 'uga46'))
+            Df Sum Sq Mean Sq F value   Pr(>F)    
+leaf_stage   1 28.916  28.916   61.22 1.13e-06 ***
+Residuals   15  7.085   0.472                     
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+> summary(aov(leaf_l_cm~ leaf_stage, data= tea_leaf_analysis,subset = clone == 'rosea'))
+            Df Sum Sq Mean Sq F value  Pr(>F)    
+leaf_stage   1  7.938   7.938   35.16 1.3e-05 ***
+Residuals   18  4.064   0.226                    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+> summary(aov(leaf_l_cm~ leaf_stage, data= tea_leaf_analysis,subset = clone == 'uga52'))
+            Df Sum Sq Mean Sq F value   Pr(>F)    
+leaf_stage   1  90.00   90.00   49.59 2.78e-06 ***
+Residuals   16  29.04    1.82                     
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+> summary(aov(leaf_l_cm~ leaf_stage, data= tea_leaf_analysis,subset = clone == 'tetraclone'))
+            Df Sum Sq Mean Sq F value   Pr(>F)    
+leaf_stage   1  79.75   79.75   119.4 1.24e-09 ***
+Residuals   19  12.69    0.67                     
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+> summary(aov(leaf_l_cm~ leaf_stage, data= tea_leaf_analysis,subset = clone == 'assamica'))
+            Df Sum Sq Mean Sq F value   Pr(>F)    
+leaf_stage   1  56.53   56.53    77.9 1.51e-07 ***
+Residuals   16  11.61    0.73                     
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+```
+```
+library(agricolae)
+library(emmeans)
+library(multcomp)
+library(dplyr)
+library(ggplot2)
+
+# ── 1. Fit model ──────────────────────────────────────────────────────────────
+leaf_l_aov <- aov(leaf_l_cm ~ clone * leaf_stage, data = tea_leaf_analysis)
+
+# ── 2. Check means table ──────────────────────────────────────────────────────
+model.tables(leaf_l_aov, type = "means", se = T)
+
+# ── 3. LSD for clone ──────────────────────────────────────────────────────────
+lsd_clone <- LSD.test(leaf_l_aov,
+                      trt     = "clone",
+                      p.adj   = "none",
+                      console = TRUE)
+lsd_clone$groups
+
+# ── 4. LSD for leaf_stage ─────────────────────────────────────────────────────
+lsd_stage <- LSD.test(leaf_l_aov,
+                      trt     = "leaf_stage",
+                      p.adj   = "none",
+                      console = TRUE)
+lsd_stage$groups
+
+# ── 5. LSD for interaction (clone x leaf_stage) ───────────────────────────────
+lsd_interaction <- LSD.test(leaf_l_aov,
+                             trt     = c("clone", "leaf_stage"),
+                             p.adj   = "none",
+                             console = TRUE)
+lsd_interaction$groups
+
+# ── 6. EMmeans — pairwise FML vs YTL within each clone ───────────────────────
+emm <- emmeans(leaf_l_aov, ~ leaf_stage | clone)
+
+# Pairwise comparison FML vs YTL per clone
+pairs_result <- pairs(emm, adjust = "none")
+summary(pairs_result)
+
+# Compact letter display
+cld_result <- multcomp::cld(emm,
+                             adjust  = "none",
+                             Letters = letters,
+                             alpha   = 0.05)
+cld_df <- as.data.frame(cld_result)
+cld_df$.group <- trimws(cld_df$.group)
+print(cld_df)
+
+# ── 7. Summary table with means, SD, SE ───────────────────────────────────────
+summary_table <- tea_leaf_analysis %>%
+  group_by(clone, leaf_stage) %>%
+  summarise(
+    N    = n(),
+    Mean = round(mean(leaf_l_cm, na.rm = TRUE), 3),
+    SD   = round(sd(leaf_l_cm,   na.rm = TRUE), 3),
+    SE   = round(SD / sqrt(N),                  3),
+    .groups = "drop"
+  )
+print(summary_table)
+
+# ── 8. Label positions for plot ───────────────────────────────────────────────
+label_pos <- tea_leaf_analysis %>%
+  group_by(clone, leaf_stage) %>%
+  summarise(label_y = max(leaf_l_cm, na.rm = TRUE) + 0.5,
+            .groups = "drop")
+
+cld_df <- cld_df %>%
+  left_join(label_pos, by = c("clone", "leaf_stage"))
+
+# ── 9. Boxplot ────────────────────────────────────────────────────────────────
+ggplot(tea_leaf_analysis, aes(x = clone, y = leaf_l_cm, fill = leaf_stage)) +
+
+  geom_boxplot(position     = position_dodge(0.8),
+               width         = 0.6,
+               outlier.shape = 21,
+               outlier.size  = 2,
+               alpha         = 0.85) +
+
+  geom_jitter(aes(color = leaf_stage),
+              position = position_jitterdodge(jitter.width = 0.15,
+                                              dodge.width  = 0.8),
+              size  = 1.8,
+              alpha = 0.5) +
+
+  geom_text(data = cld_df,
+            aes(x     = clone,
+                y     = label_y,
+                label = .group,
+                group = leaf_stage),
+            position    = position_dodge(0.8),
+            size        = 4.5,
+            fontface    = "bold",
+            vjust       = 0,
+            inherit.aes = FALSE) +
+
+  # Colors for FML and YTL
+  scale_fill_manual(values = c("FML" = "#D32F2F",    # red
+                                "YTL" = "#00796B"),   # teal
+                    name   = "Leaf Stage") +
+
+  scale_color_manual(values = c("FML" = "#B71C1C",
+                                 "YTL" = "#004D40"),
+                     name   = "Leaf Stage") +
+
+  labs(
+    title    = "Leaf Length Comparison Across Tea Clones",
+    subtitle = "FML vs YTL Leaf Stage | Letters indicate LSD significance (p < 0.05)",
+    x        = "Clone",
+    y        = "Leaf Length (cm)"
+  ) +
+
+  theme_bw() +
+  theme(
+    plot.title         = element_text(hjust = 0.5, face = "bold", size = 14),
+    plot.subtitle      = element_text(hjust = 0.5, size = 10, color = "gray40"),
+    axis.text.x        = element_text(angle = 45, hjust = 1, size = 11, face = "bold"),
+    axis.text.y        = element_text(size = 10),
+    axis.title         = element_text(size = 12, face = "bold"),
+    legend.position    = "top",
+    legend.title       = element_text(face = "bold", size = 11),
+    legend.text        = element_text(size = 10),
+    legend.key.size    = unit(1, "cm"),
+    panel.grid.minor   = element_blank(),
+    panel.grid.major.x = element_blank()
+  )
+
+# ── 10. Save plot ──────────────────────────────────────────────────────────────
+ggsave("leaf_length_clone_stage_boxplot.png",
+       width  = 14,
+       height = 7,
+       dpi    = 300)
+
+# ── 11. Export tables ─────────────────────────────────────────────────────────
+write.csv(as.data.frame(summary(pairs_result)), "LSD_FML_vs_YTL_per_clone.csv", row.names = FALSE)
+write.csv(cld_df,                                "LSD_letters_clone_stage.csv",  row.names = FALSE)
+write.csv(summary_table,                         "means_summary_clone_stage.csv", row.names = FALSE)
+```
+```
+clone = assamica:
+ leaf_stage   emmean        SE  df lower.CL upper.CL .group
+ YTL        4.477778 0.2867787 181 3.911918 5.043637 a     
+ FML        8.022222 0.2867787 181 7.456363 8.588082 b     
+
+clone = MSClone:
+ leaf_stage   emmean        SE  df lower.CL upper.CL .group
+ YTL        4.250000 0.2150840 181 3.825605 4.674395 a     
+ FML        7.277778 0.2027832 181 6.877655 7.677901 b     
+
+clone = rosea:
+ leaf_stage   emmean        SE  df lower.CL upper.CL .group
+ YTL        3.240000 0.2720622 181 2.703179 3.776821 a     
+ FML        4.500000 0.2720622 181 3.963179 5.036821 b     
+
+clone = tetraclone:
+ leaf_stage   emmean        SE  df lower.CL upper.CL .group
+ YTL        3.680000 0.2720622 181 3.143179 4.216821 a     
+ FML        7.581818 0.2594011 181 7.069979 8.093657 b     
+
+clone = uga19:
+ leaf_stage   emmean        SE  df lower.CL upper.CL .group
+ YTL        3.016667 0.3512308 181 2.323633 3.709700 a     
+ FML        6.150000 0.2720622 181 5.613179 6.686821 b     
+
+clone = uga46:
+ leaf_stage   emmean        SE  df lower.CL upper.CL .group
+ YTL        3.400000 0.3251765 181 2.758376 4.041624 a     
+ FML        6.050000 0.2720622 181 5.513179 6.586821 b     
+
+clone = uga52:
+ leaf_stage   emmean        SE  df lower.CL upper.CL .group
+ YTL        3.500000 0.3041748 181 2.899815 4.100185 a     
+ FML        8.000000 0.2720622 181 7.463179 8.536821 b     
+
+clone = uga68:
+ leaf_stage   emmean        SE  df lower.CL upper.CL .group
+ YTL        3.883333 0.3512308 181 3.190300 4.576367 a     
+ FML        5.927273 0.2594011 181 5.415434 6.439112 b     
+
+clone = uga90:
+ leaf_stage   emmean        SE  df lower.CL upper.CL .group
+ YTL        3.875000 0.3041748 181 3.274815 4.475185 a     
+ FML        6.510000 0.2720622 181 5.973179 7.046821 b     
+
+clone = yunnan:
+ leaf_stage   emmean        SE  df lower.CL upper.CL .group
+ YTL        4.688889 0.2867787 181 4.123029 5.254748 a     
+ FML        5.453846 0.2386143 181 4.983023 5.924670 b   
+```
+```
+# ── 6. EMmeans — pairwise FML vs YTL within each clone ───────────────────────
+> emm <- emmeans(leaf_l_aov, ~ leaf_stage | clone)
+> 
+> # Pairwise comparison FML vs YTL per clone
+> pairs_result <- pairs(emm, adjust = "none")
+> summary(pairs_result)
+clone = assamica:
+ contrast  estimate    SE  df t.ratio p.value
+ FML - YTL    3.544 0.406 181   8.739  <.0001
+
+clone = MSClone:
+ contrast  estimate    SE  df t.ratio p.value
+ FML - YTL    3.028 0.296 181  10.243  <.0001
+
+clone = rosea:
+ contrast  estimate    SE  df t.ratio p.value
+ FML - YTL    1.260 0.385 181   3.275  0.0013
+
+clone = tetraclone:
+ contrast  estimate    SE  df t.ratio p.value
+ FML - YTL    3.902 0.376 181  10.380  <.0001
+
+clone = uga19:
+ contrast  estimate    SE  df t.ratio p.value
+ FML - YTL    3.133 0.444 181   7.053  <.0001
+
+clone = uga46:
+ contrast  estimate    SE  df t.ratio p.value
+ FML - YTL    2.650 0.424 181   6.250  <.0001
+
+clone = uga52:
+ contrast  estimate    SE  df t.ratio p.value
+ FML - YTL    4.500 0.408 181  11.027  <.0001
+
+clone = uga68:
+ contrast  estimate    SE  df t.ratio p.value
+ FML - YTL    2.044 0.437 181   4.681  <.0001
+
+clone = uga90:
+ contrast  estimate    SE  df t.ratio p.value
+ FML - YTL    2.635 0.408 181   6.457  <.0001
+
+clone = yunnan:
+ contrast  estimate    SE  df t.ratio p.value
+ FML - YTL    0.765 0.373 181   2.050  0.0418
+```
+```
+          leaf_l_cm groups
+assamica    6.250000      a
+uga52       6.000000      a
+MSClone     5.852941      a
+tetraclone  5.723810     ab
+uga90       5.338889     bc
+uga68       5.205882     bc
+yunnan      5.140909      c
+uga19       4.975000      c
+uga46       4.958824      c
+rosea       3.870000      d
+```
+
+
+
+
