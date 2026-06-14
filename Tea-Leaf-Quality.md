@@ -384,13 +384,13 @@ library(multcomp)
 library(dplyr)
 library(ggplot2)
 
-# ── 1. Fit model ──────────────────────────────────────────────────────────────
+# 1. Fit model 
 leaf_l_aov <- aov(leaf_l_cm ~ clone * leaf_stage, data = tea_leaf_analysis)
 
-# ── 2. Check means table ──────────────────────────────────────────────────────
+# 2. Check means table 
 model.tables(leaf_l_aov, type = "means", se = T)
 
-# ── 3. LSD for clone ──────────────────────────────────────────────────────────
+# 3. LSD for clone
 lsd_clone <- LSD.test(leaf_l_aov,
                       trt     = "clone",
                       p.adj   = "none",
@@ -614,6 +614,10 @@ clone = yunnan:
  contrast  estimate    SE  df t.ratio p.value
  FML - YTL    0.765 0.373 181   2.050  0.0418
 ```
+## 
+```
+lsd_clone <- LSD.test(leaf_l_aov,trt     = "clone", p.adj   = "none",console = TRUE)
+```
 ```
           leaf_l_cm groups
 assamica    6.250000      a
@@ -627,7 +631,208 @@ uga19       4.975000      c
 uga46       4.958824      c
 rosea       3.870000      d
 ```
+## Interaction
+```
+
+               leaf_l_cm groups
+assamica:FML    8.022222      a
+uga52:FML       8.000000      a
+tetraclone:FML  7.581818     ab
+MSClone:FML     7.277778      b
+uga90:FML       6.510000      c
+uga19:FML       6.150000     cd
+uga46:FML       6.050000     cd
+uga68:FML       5.927273     cd
+yunnan:FML      5.453846      d
+yunnan:YTL      4.688889      e
+rosea:FML       4.500000      e
+assamica:YTL    4.477778      e
+MSClone:YTL     4.250000     ef
+uga68:YTL       3.883333    efg
+uga90:YTL       3.875000    efg
+tetraclone:YTL  3.680000     fg
+uga52:YTL       3.500000      g
+uga46:YTL       3.400000      g
+rosea:YTL       3.240000      g
+uga19:YTL       3.016667      g
+```
+```
+library(agricolae)
+library(emmeans)
+library(multcomp)
+library(dplyr)
+library(ggplot2)
+
+# ── 1. Fit model ──────────────────────────────────────────────────────────────
+leaf_w_aov <- aov(leaf_w_cm ~ clone * leaf_stage, data = tea_leaf_analysis)
 
 
+# ── 3. LSD for clone ──────────────────────────────────────────────────────────
+lsd_clone_w <- LSD.test(leaf_w_aov,
+                      trt     = "clone",
+                      p.adj   = "none",
+                      console = TRUE)
+lsd_clone_w$groups
 
 
+# ── 5. LSD for interaction (clone x leaf_stage) ───────────────────────────────
+lsd_interaction_w <- LSD.test(leaf_w_aov,
+                             trt     = c("clone", "leaf_stage"),
+                             p.adj   = "none",
+                             console = TRUE)
+lsd_interaction_w$groups
+
+# ── 6. EMmeans — pairwise FML vs YTL within each clone ───────────────────────
+emm1 <- emmeans(leaf_w_aov ~ leaf_stage | clone)
+
+# Pairwise comparison FML vs YTL per clone
+pairs_result1 <- pairs(emm1, adjust = "none")
+summary(pairs_result1)
+
+cld_result <- multcomp::cld(emm1, adjust  = "none", Letters = letters, alpha   = 0.05)
+                                                   
+cld_df <- as.data.frame(cld_result)
+cld_df$.group <- trimws(cld_df$.group)
+ print(cld_df)
+```
+```
+Compact letter display
+cld_result <- multcomp::cld(emm1, adjust  = "none", Letters = letters, alpha   = 0.05)
+                                                   
+cld_df <- as.data.frame(cld_result)
+cld_df$.group <- trimws(cld_df$.group)
+ print(cld_df)
+```
+```
+  fresh_wt_g groups
+tetraclone  0.5167143      a
+assamica    0.4045556      b
+yunnan      0.3358182      c
+uga52       0.3267222     cd
+uga46       0.2784706     de
+uga90       0.2737556     ef
+MSClone     0.2678235     ef
+uga19       0.2529375     ef
+uga68       0.2252353      f
+rosea       0.1655000      g
+```
+```
+library(agricolae)
+library(emmeans)
+library(multcomp)
+library(dplyr)
+library(ggplot2)
+
+# ── 1. Fit model ──────────────────────────────────────────────────────────────
+fw_aov <- aov(fresh_wt_g~ clone * leaf_stage, data = tea_leaf_analysis)
+
+
+# ── 3. LSD for clone ──────────────────────────────────────────────────────────
+lsd_fw_aov <- LSD.test(fw_aov,
+                      trt     = "clone",
+                      p.adj   = "none",
+                      console = TRUE)
+
+# ── 5. LSD for interaction (clone x leaf_stage) ───────────────────────────────
+lsd_interaction_w <- LSD.test(fw_aov,
+                             trt     = c("clone", "leaf_stage"),
+                             p.adj   = "none",
+                             console = TRUE)
+
+# ── 6. EMmeans — pairwise FML vs YTL within each clone ───────────────────────
+emm2 <- emmeans(fw_aov, ~ leaf_stage | clone)
+pairs(emm2)
+
+# Pairwise comparison FML vs YTL per clone
+pairs_result1 <- pairs(emm2, adjust = "none")
+summary(pairs_result1)
+
+cld_result <- multcomp::cld(emm2, adjust  = "none", Letters = letters, alpha   = 0.05)
+                                                   
+cld_df <- as.data.frame(cld_result)
+cld_df$.group <- trimws(cld_df$.group)
+ print(cld_df)
+```
+
+```
+library(agricolae)
+library(emmeans)
+library(multcomp)
+library(dplyr)
+library(ggplot2)
+
+# ── 1. Fit model ──────────────────────────────────────────────────────────────
+dw_aov <- aov(dry_wt_g~ clone * leaf_stage, data = tea_leaf_analysis)
+
+
+# ── 3. LSD for clone ──────────────────────────────────────────────────────────
+lsd_dw_aov <- LSD.test(dw_aov,
+                      trt     = "clone",
+                      p.adj   = "none",
+                      console = TRUE)
+
+# ── 5. LSD for interaction (clone x leaf_stage) ───────────────────────────────
+lsd_interaction_dw <- LSD.test(dw_aov,
+                             trt     = c("clone", "leaf_stage"),
+                             p.adj   = "none",
+                             console = TRUE)
+
+# ── 6. EMmeans — pairwise FML vs YTL within each clone ───────────────────────
+emm3 <- emmeans(dw_aov, ~ leaf_stage | clone)
+pairs(emm3)
+
+# Pairwise comparison FML vs YTL per clone
+pairs_result2 <- pairs(emm3, adjust = "none")
+summary(pairs_result2)
+
+cld_result <- multcomp::cld(emm3, adjust  = "none", Letters = letters, alpha   = 0.05)
+                                                   
+cld_df <- as.data.frame(cld_result)
+cld_df$.group <- trimws(cld_df$.group)
+ print(cld_df)
+```
+```
+emm4 <- emmeans(dw_aov, ~ clone |  leaf_stage)
+pairs(emm4)
+```
+```
+leaf_w <- aov(leaf_w_cm ~ clone, data = set1)
+summary(leaf_w)
+(lsd_w=LSD.test(leaf_w, "clone", p.adj = "none"))
+library(Rmisc)
+(sd1 <- summarySE(set1, measurevar="leaf_l_cm", groupvars=c("clone")))
+```
+# means of set1, leaf_l, set2, leaf_l, leaf_w_cm,
+```
+0.18164203 0.17392527 0.09213517 0.21797044 0.14700718 0.16329932 0.09449112 0.17779514 0.16556181 0.12632019
+
+0.3581503 0.1667756 0.1914854 0.2766087 0.2929733 0.2574447 0.5631262 0.3145244 0.1791647 0.4231468
+
+0.05638273 0.05244044 0.04163332 0.08164966 0.08850612 0.04738035 0.05590170 0.07031674 0.06664806 0.05719795
+
+0.08940821 0.06286838 0.04422166 0.13092172 0.06699917 0.14544949 0.13000000 0.09841723 0.06633250 0.18565413
+```
+```
+library(agricolae)
+library(emmeans)
+library(multcomp)
+
+
+# 1. Fit model
+leaf_w_aov <- aov(leaf_w_cm ~ clone * leaf_stage, data = tea_leaf_analysis)
+
+
+# 6. EMmeans — pairwise FML vs YTL within each clone 
+emm1 <- emmeans(leaf_w_aov ~ leaf_stage | clone)
+
+# Pairwise comparison FML vs YTL per clone
+pairs_result1 <- pairs(emm1, adjust = "none")
+summary(pairs_result1)
+
+cld_result <- multcomp::cld(emm1, adjust  = "none", Letters = letters, alpha   = 0.05)
+                                                   
+cld_df <- as.data.frame(cld_result)
+cld_df$.group <- trimws(cld_df$.group)
+ print(cld_df)
+                                                
+```
