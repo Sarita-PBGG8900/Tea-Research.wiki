@@ -395,7 +395,20 @@ librar(Rmsic)
 9       UGA90  8           7609.311 2614.5325  924.3768 2185.804
 10     Yunnan 25           6981.411 3157.0567  631.4113 1303.169
 ```
-
+```
+ ggplot(west_tea_growth_0320026, aes(x = west_tea_growth_0320026$year, y = pgi_total, group = clone, color = clone)) +
+     stat_summary(fun = mean, geom = "line", aes(linetype = clone), size = 1) +  # Line for means
+     stat_summary(fun = mean, geom = "point", size = 2) +  # Points for means
+     labs(title = "",
+          x = "Year", y = "Total Plant Growth Index (cm)", font="bold") +
+     theme_minimal() +
+     theme_bw()+
+     theme(axis.text  = element_text(face = "bold", size = 11, color = "black"),
+           axis.title = element_text(face = "bold", size = 12),
+           legend.title = element_text(face = "bold")) +
+     scale_fill_brewer(palette="Dark2")+
+     scale_color_manual(values = c("blue", "red","green", "black","purple", "pink","yellow", "magenta","violet", "orange"))
+```
 
 
 
