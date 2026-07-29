@@ -409,7 +409,67 @@ librar(Rmsic)
      scale_fill_brewer(palette="Dark2")+
      scale_color_manual(values = c("blue", "red","green", "black","purple", "pink","yellow", "magenta","violet", "orange"))
 ```
+## PGI ggplot image 
+```
+# Total plant growth index of tea clones, March 2024-2026
+# Plots group means with standard error bars and LSD letters.
 
+library(ggplot2)
+
+# ---- Data ------------------------------------------------------------------
+# Replace this block with: tea <- read.csv("your_file.csv")
+tea <- data.frame(
+  clone = rep(c("Assamica", "MSClone", "Rosea", "Tetraclone", "UGA19",
+                "UGA47", "UGA52", "UGA68", "UGA90", "Yunnan"), times = 3),
+  year = rep(c("Mar-24", "Mar-25", "Mar-26"), each = 10),
+  pgi = c(122.10, 113.28,  90.09, 141.51, 139.82, 112.54,  95.98,  99.26, 121.70, 128.68,
+          223.52, 310.70, 187.71, 228.29, 285.28, 268.62, 224.57, 197.80, 274.65, 250.83,
+          288.54, 434.34, 251.63, 330.62, 365.13, 339.09, 289.14, 254.32, 348.30, 310.48),
+  group = c("abcd", "abc", "e", "a", "ab", "cde", "de", "de", "abcd", "abc",
+            "de", "a", "e", "cde", "ab", "abcd", "de", "e", "abc", "bcd",
+            "de", "a", "e", "bcd", "b", "bc", "de", "e", "b", "cd"),
+  se = c( 9.14, 15.36,  3.97, 13.12,  2.88,  5.00,  6.11,  9.52,  6.89,  3.45,
+         14.29, 16.10,  8.10, 29.72, 10.39, 14.81, 16.84, 20.30,  9.84, 10.97,
+          9.46,  1.00,  9.94, 15.60, 11.10, 13.80, 10.62, 25.38, 12.11,  9.52),
+  stringsAsFactors = FALSE
+)
+
+# Lock the year order so the bars read left to right chronologically.
+tea$year <- factor(tea$year, levels = c("Mar-24", "Mar-25", "Mar-26"))
+
+# ---- Plot ------------------------------------------------------------------
+dodge <- position_dodge(width = 0.8)
+
+p <- ggplot(tea, aes(x = clone, y = pgi, fill = year)) +
+  geom_col(position = dodge, width = 0.7) +
+  geom_errorbar(aes(ymin = pgi - se, ymax = pgi + se),
+                position = dodge, width = 0.2, linewidth = 0.4) +
+  geom_text(aes(y = pgi + se, label = group),
+            position = dodge, vjust = -0.6, size = 3) +
+  scale_fill_manual(values = c("#B5D4F4", "#378ADD", "#0C447C"),
+                    name = "Measurement") +
+  scale_y_continuous(limits = c(0, 500),
+                     breaks = seq(0, 500, 100),
+                     expand = expansion(mult = c(0, 0.02))) +
+  labs(x = "Clone", y = "Total plant growth index (cm)") +
+  theme_bw(base_size = 12) +
+  theme(
+    axis.text.x        = element_text(face = "bold", size = 11, colour = "black",
+                                      angle = 45, hjust = 1),
+    axis.text.y        = element_text(face = "bold", size = 11, colour = "black"),
+    axis.title         = element_text(face = "bold", size = 12),
+    legend.position    = "top",
+    legend.title       = element_text(face = "bold"),
+    panel.grid.major.x = element_blank(),
+    panel.grid.minor   = element_blank()
+  )
+
+print(p)
+
+# ---- Export ----------------------------------------------------------------
+ggsave("tea_pgi_plot.png", p, width = 10, height = 6, dpi = 300)
+# ggsave("tea_pgi_plot.pdf", p, width = 10, height = 6)  # vector, for journals
+```
 
 
 
