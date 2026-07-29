@@ -356,6 +356,8 @@ librar(Rmsic)
 8       UGA68  4  93.6625 13.771353  6.885676 21.913295
 9       UGA90  8 151.4475  9.689882  3.425891  8.100944
 10     Yunnan 25 124.9064 17.076041  3.415208  7.048643
+```
+```
 > (ca_a <- summarySE(set1, measurevar="canopy_area_cm_sq.", groupvars=c("clone")))
         clone  N canopy_area_cm_sq.         sd        se        ci
 1    Assamica  6           795.5017  308.39602 125.90215 323.64177
