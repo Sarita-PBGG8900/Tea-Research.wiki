@@ -15,11 +15,11 @@ library(Rmisc)
 library(agricolae)
 
 ploidy_leaf_trait$Accession=as.factor(ploidy_leaf_trait$Accession)
-poly1<- aov(Leaf_Area_cmsq  ~ Accession, data = ploidy_leaf_trait)
+poly1<- aov(Leaf_Area_cmsq ~ Accession, data = ploidy_leaf_trait)
 summary(poly1)
 (p1=LSD.test(poly1, "Accession", p.adj = "none"))
 (tukey<-HSD.test(poly1, "Accession"))
-(se1 <- summarySE(ploidy_leaf_trait, measurevar="Leaf_Area_cmsq ", groupvars=c("Accession")))
+(se1 <- summarySE(ploidy_leaf_trait, measurevar="Leaf_Area_cmsq", groupvars=c("Accession")))
 
 # leaf thickness (average)
 
