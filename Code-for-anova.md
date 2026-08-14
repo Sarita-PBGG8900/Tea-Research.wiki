@@ -15,38 +15,38 @@ library(Rmisc)
 library(agricolae)
 
 ploidy_leaf_trait$Accession=as.factor(ploidy_leaf_trait$Accession)
-poly1<- aov(Leaf_Area_cmsq  ~ Accession, data = pollen_diameter)
+poly1<- aov(Leaf_Area_cmsq  ~ Accession, data = ploidy_leaf_trait)
 summary(poly1)
 (p1=LSD.test(poly1, "Accession", p.adj = "none"))
 (tukey<-HSD.test(poly1, "Accession"))
-(se1 <- summarySE(pollen_diameter, measurevar="Pollen_Diamter_um", groupvars=c("Accession")))
+(se1 <- summarySE(ploidy_leaf_trait, measurevar="Leaf_Area_cmsq ", groupvars=c("Accession")))
 
 # leaf thickness (average)
 
-poly2<- aov(Thickness_average_mm ~ Accession, data = pollen_diameter)
+poly2<- aov(Thickness_average_mm ~ Accession, data = ploidy_leaf_trait)
 summary(poly2)
 (p2=LSD.test(poly2, "Accession", p.adj = "none"))
 (tukey<-HSD.test(poly2, "Accession"))
-(se2 <- summarySE(pollen_diameter, measurevar="Thickness_average_mm", groupvars=c("Accession")))
+(se2 <- summarySE(ploidy_leaf_trait, measurevar="Thickness_average_mm", groupvars=c("Accession")))
 
 #Leaf length
 
-poly3<- aov(Leaf_length_cm ~ Accession, data = pollen_diameter)
+poly3<- aov(Leaf_length_cm ~ Accession, data = ploidy_leaf_trait)
 summary(poly3)
 (p3=LSD.test(poly3, "Accession", p.adj = "none"))
 (tukey<-HSD.test(poly3, "Accession"))
-(se3 <- summarySE(pollen_diameter, measurevar="Leaf_length_cm", groupvars=c("Accession")))
+(se3 <- summarySE(ploidy_leaf_trait, measurevar="Leaf_length_cm", groupvars=c("Accession")))
 
 #Leaf width
-poly4<- aov(Leaf_width_cm ~ Accession, data = pollen_diameter)
+poly4<- aov(Leaf_width_cm ~ Accession, data = ploidy_leaf_trait)
 summary(poly4)
 (p4=LSD.test(poly4, "Accession", p.adj = "none"))
 (tukey<-HSD.test(poly4, "Accession"))
-(se4 <- summarySE(pollen_diameter, measurevar="Leaf_width_cm", groupvars=c("Accession")))
+(se4 <- summarySE(ploidy_leaf_trait, measurevar="Leaf_width_cm", groupvars=c("Accession")))
 
-poly5<- aov( Thickness_top_mm ~ Accession, data = pollen_diameter)
+poly5<- aov( Thickness_top_mm ~ Accession, data = ploidy_leaf_trait)
 summary(poly5)
-poly6<- aov(Thickness_mid_mm  ~ Accession, data = pollen_diameter)
+poly6<- aov(Thickness_mid_mm  ~ Accession, data = ploidy_leaf_trait)
 summary(poly6)
 
 ```
