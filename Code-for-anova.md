@@ -1,3 +1,5 @@
+# Pollen diameter
+
 ```
 pollen_diameter$Accession=as.factor(pollen_diameter$Accession)
 library(Rmisc)
@@ -7,6 +9,48 @@ summary(pollen_d)
 (p1=LSD.test(pollen_d, "Accession", p.adj = "none"))
 (se1 <- summarySE(pollen_diameter, measurevar="Pollen_Diamter_um", groupvars=c("Accession")))
 ```
+# Leaf traits 
+```
+library(Rmisc)
+library(agricolae)
+
+ploidy_leaf_trait$Accession=as.factor(ploidy_leaf_trait$Accession)
+poly1<- aov(Leaf_Area_cmsq  ~ Accession, data = pollen_diameter)
+summary(poly1)
+(p1=LSD.test(poly1, "Accession", p.adj = "none"))
+(tukey<-HSD.test(poly1, "Accession"))
+(se1 <- summarySE(pollen_diameter, measurevar="Pollen_Diamter_um", groupvars=c("Accession")))
+
+# leaf thickness (average)
+
+poly2<- aov(Thickness_average_mm ~ Accession, data = pollen_diameter)
+summary(poly2)
+(p2=LSD.test(poly2, "Accession", p.adj = "none"))
+(tukey<-HSD.test(poly2, "Accession"))
+(se2 <- summarySE(pollen_diameter, measurevar="Thickness_average_mm", groupvars=c("Accession")))
+
+#Leaf length
+
+poly3<- aov(Leaf_length_cm ~ Accession, data = pollen_diameter)
+summary(poly3)
+(p3=LSD.test(poly3, "Accession", p.adj = "none"))
+(tukey<-HSD.test(poly3, "Accession"))
+(se3 <- summarySE(pollen_diameter, measurevar="Leaf_length_cm", groupvars=c("Accession")))
+
+#Leaf width
+poly4<- aov(Leaf_width_cm ~ Accession, data = pollen_diameter)
+summary(poly4)
+(p4=LSD.test(poly4, "Accession", p.adj = "none"))
+(tukey<-HSD.test(poly4, "Accession"))
+(se4 <- summarySE(pollen_diameter, measurevar="Leaf_width_cm", groupvars=c("Accession")))
+
+poly5<- aov( Thickness_top_mm ~ Accession, data = pollen_diameter)
+summary(poly5)
+poly6<- aov(Thickness_mid_mm  ~ Accession, data = pollen_diameter)
+summary(poly6)
+
+```
+
 ```
  Df Sum Sq Mean Sq F value Pr(>F)    
 Accession     5   8977  1795.4    61.1 <2e-16 ***
