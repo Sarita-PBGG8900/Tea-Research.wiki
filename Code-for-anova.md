@@ -1,10 +1,56 @@
-# Pollen diameter
+# Pollen diameter (accession-flower-pollen) here flower is a biological replicates
+
+## Calculate Means
 
 ```
+library(dplyr)
+
+flower_mean <- pollen_diameter %>%
+  group_by(Accession, Flower) %>%
+  summarise(
+    Mean_Diameter = mean(Pollen_Diamter_um, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+flower_mean
+```
+## Calculate SE
+```
+se1 <- flower_mean %>%
+  group_by(Accession) %>%
+  summarise(
+    Mean = mean(Mean_Diameter),
+    SD = sd(Mean_Diameter),
+    SE = SD / sqrt(n()),
+    N_flowers = n()
+  )
+
+se1
+```
+## ANOVA
+
+```
+model <- aov(Mean_Diameter ~ Accession, data = flower_mean)
+
+summary(model)
+```
+```
+TukeyHSD(model)
+```
+```
+library(agricolae)
+
+(HSD.test(model, "Accession", group = TRUE))
+```
+##
+
+# for the following code i treat each pollen differently (i have corrected this and used above code
+```
 pollen_diameter$Accession=as.factor(pollen_diameter$Accession)
+pollen_diameter$Flower=as.factor(pollen_diameter$Flower)
 library(Rmisc)
 library(agricolae)
-pollen_d<- aov(Pollen_Diamter_um ~ Accession, data = pollen_diameter)
+pollen_d<- aov(Pollen_Diamter_um ~ Accession + Flower, data = pollen_diameter)
 summary(pollen_d)
 (p1=LSD.test(pollen_d, "Accession", p.adj = "none"))
 (se1 <- summarySE(pollen_diameter, measurevar="Pollen_Diamter_um", groupvars=c("Accession")))
